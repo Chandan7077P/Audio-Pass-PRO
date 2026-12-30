@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio Pass Pro</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="brand" href="/"><span class="logo">AP</span><span>AUDIO PASS <b>PRO</b><small>Audio preparation studio</small></span></a>
+    <div class="status"><i></i> ENGINE READY</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">YOUR AUDIO WORKSPACE</div>
+      <h1>Make audio <em>ready.</em></h1>
+      <p>Upload a track, choose a processing operation and export a clean, compatible audio file.</p>
+    </section>
+    <section class="workspace">
+      <div class="section-head"><div><span class="step">01</span><h2>Upload audio</h2></div><span class="muted">Up to 100 MB · 2 hours</span></div>
+      <label class="drop" id="drop">
+        <input id="file" type="file" accept=".mp3,.wav,.flac,.m4a,.ogg,.aac,audio/*">
+        <span class="upload-icon">↑</span><strong>Drop your audio here</strong>
+        <span class="muted">or <u>browse files</u> · MP3, WAV, FLAC, M4A, OGG, AAC</span>
+      </label>
+      <div class="file-card hidden" id="fileCard"><span class="file-icon">♫</span><div class="file-info"><b id="fileName"></b><small id="fileSize"></small></div><button class="text-button" id="remove" type="button">Remove</button></div>
+
+      <div class="section-head gap-top"><div><span class="step">02</span><h2>Choose operation</h2></div></div>
+      <div class="operations">
+        <button class="op active" data-op="normalize"><span>◉</span><b>Loudness normalize</b><small>Consistent playback level</small></button>
+        <button class="op" data-op="convert"><span>⇄</span><b>Format convert</b><small>Export to MP3, WAV or FLAC</small></button>
+        <button class="op" data-op="chunk"><span>▤</span><b>Split into chunks</b><small>Package segments in a ZIP</small></button>
+        <button class="op" data-op="pitch"><span>♬</span><b>Pitch adjustment</b><small>Shift pitch by semitones</small></button>
+        <button class="op" data-op="tempo"><span>◷</span><b>Tempo adjustment</b><small>Change playback speed</small></button>
+      </div>
+      <div class="settings" id="settings">
+        <div class="setting" id="lufsSetting"><label for="lufs">Target loudness <b id="lufsValue">-16 LUFS</b></label><input id="lufs" type="range" min="-24" max="-8" value="-16"></div>
+        <div class="setting hidden" id="chunkSetting"><label for="chunkSeconds">Chunk length</label><select id="chunkSeconds"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60" selected>60 seconds</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select><p class="hint">Creates numbered audio segments in a ZIP file.</p></div>
+        <div class="setting hidden" id="pitchSetting"><label for="pitch">Pitch <b id="pitchValue">0 semitones</b></label><input id="pitch" type="range" min="-12" max="12" value="0"></div>
+        <div class="setting hidden" id="tempoSetting"><label for="tempo">Tempo <b id="tempoValue">1.00×</b></label><input id="tempo" type="range" min="0.5" max="2" step="0.05" value="1"></div>
+        <div class="setting" id="formatSetting"><label for="format">Export format</label><select id="format"><option value="mp3">MP3 — smaller file</option><option value="wav">WAV — uncompressed</option><option value="flac">FLAC — lossless compressed</option></select></div>
+      </div>
+      <div class="actions"><button id="process" class="primary" disabled><span>Process audio</span><span>→</span></button><span class="muted" id="message">Choose a file to get started.</span></div>
+      <div class="progress hidden" id="progress"><div></div></div>
+      <div class="result hidden" id="result"><span class="success">✓</span><div><b>Processing complete</b><small>Your download should begin automatically.</small></div></div>
+    </section>
+    <section class="note"><b>Privacy & processing</b><p>Audio is processed by the server using FFmpeg. This MVP does not store an account library. Use audio you own or have permission to process. It does not attempt to evade copyright or platform detection systems.</p></section>
+  </main>
+  <footer> AUDIO PASS PRO <span>·</span> Independent audio processing MVP</footer>
+</div>
+<script src="/static/app.js"></script>
+</body></html>
